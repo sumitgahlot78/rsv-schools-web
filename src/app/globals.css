@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --rsv-navy: #172C50;
+  --rsv-navy-deep: #0E1C36;
+  --rsv-red: #A92332;
+  --rsv-red-deep: #881A27;
+  --rsv-alabaster: #FAF8F5;
+  --rsv-mist: #F1F3F6;
+  --rsv-ink: #141B29;
+  --rsv-slate: #525E70;
+  --rsv-border: #E2E6EC;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--rsv-alabaster);
+    color: var(--rsv-ink);
+  }
+
+  body {
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-serif-display {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+}
+
+/* Subtle editorial selection */
+::selection {
+  background-color: #A92332;
+  color: #ffffff;
+}

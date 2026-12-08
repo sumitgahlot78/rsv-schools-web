@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: rsv-schools-web
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NEXT_PUBLIC_SITE_URL
+        value: https://rsv.journeysafari.com
+      - key: NEXT_PUBLIC_WP_API_BASE
+        value: https://rsvschools.com/wp-json/wp/v2
+      - key: WP_SITE_URL
+        value: https://rsvschools.com
