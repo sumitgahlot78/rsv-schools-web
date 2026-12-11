@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
+import { ResilientImage as Image } from '@/components/ui/ResilientImage';
 import { Download, FileText, X, ZoomIn } from 'lucide-react';
 import type { ParsedContent } from '@/lib/content-parser';
 import { RevealSection } from '@/components/motion/MotionPrimitives';

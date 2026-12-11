@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
+import { ResilientImage as Image } from '@/components/ui/ResilientImage';
 import { X, ZoomIn } from 'lucide-react';
 
 export interface GalleryItem {
@@ -10,8 +10,11 @@ export interface GalleryItem {
   title: string;
 }
 
+const PAGE_SIZE = 24;
+
 export function GalleryClient({ items }: { items: GalleryItem[] }) {
   const [selected, setSelected] = useState<GalleryItem | null>(null);
+  const [page, setPage] = useState(1);
 
   if (items.length === 0) {
     return (
@@ -21,10 +24,14 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
     );
   }
 
+  const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const visible = items.slice((safePage - 1) * PAGE_SIZE, safePage * PAGE_SIZE);
+
   return (
     <>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {items.map((item) => (
+        {visible.map((item) => (
           <button
             key={item.id}
             type="button"
@@ -47,6 +54,30 @@ export function GalleryClient({ items }: { items: GalleryItem[] }) {
           </button>
         ))}
       </div>
+
+      {totalPages > 1 && (
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-4">
+          <button
+            type="button"
+            disabled={safePage <= 1}
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            className="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-white border border-[#E2E6EC] text-[#172C50] hover:border-[#A92332] disabled:opacity-40"
+          >
+            Previous
+          </button>
+          <span className="px-4 py-2 text-xs font-semibold text-[#525E70]">
+            Page {safePage} of {totalPages}
+          </span>
+          <button
+            type="button"
+            disabled={safePage >= totalPages}
+            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            className="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-[#172C50] text-white hover:bg-[#A92332] disabled:opacity-40"
+          >
+            Next
+          </button>
+        </div>
+      )}
 
       {selected && (
         <div

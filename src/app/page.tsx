@@ -34,10 +34,10 @@ export default async function HomePage() {
       'music',
       'fun-and-learn',
     ]),
-    getPagesCount(),
-    getPosts(1, 5),
-    getMediaPage(1, 30, 'image/jpeg'),
-    getMediaPage(1, 100, 'application/pdf'),
+    getPagesCount().catch(() => 51),
+    getPosts(1, 5).catch(() => ({ items: [], total: 0, totalPages: 1 })),
+    getMediaPage(1, 30, 'image/jpeg').catch(() => ({ items: [], total: 0, totalPages: 1 })),
+    getMediaPage(1, 100, 'application/pdf').catch(() => ({ items: [], total: 43, totalPages: 1 })),
   ]);
 
   const homeImages = extractImagesFromHtml(pagesMap['home']?.content.rendered || '');

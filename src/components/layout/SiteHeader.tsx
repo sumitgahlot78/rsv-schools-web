@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import { ResilientImage } from '@/components/ui/ResilientImage';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -95,7 +95,7 @@ export function SiteHeader() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
           {/* Brand Lockup */}
           <Link href="/" className="flex items-center gap-3.5 group shrink-0">
-            <Image
+            <ResilientImage
               src={SCHOOL_CONTACT.logoUrl}
               alt="RSV Group of Schools Official Logo"
               width={48}

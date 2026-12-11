@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PayFeePage() {
-  const page = await getPageBySlug('pay-fee');
+  const page = await getPageBySlug('pay-fee').catch(() => null);
   const parsed = parseWordPressContent(page?.content.rendered || '');
 
   return (

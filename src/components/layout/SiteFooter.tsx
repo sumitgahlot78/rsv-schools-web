@@ -1,6 +1,6 @@
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
+import { ResilientImage } from '@/components/ui/ResilientImage';
 import {
   MapPin,
   Phone,
@@ -21,7 +21,7 @@ export function SiteFooter() {
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3.5">
               <div className="w-12 h-12 bg-white p-1 flex items-center justify-center shrink-0">
-                <Image
+                <ResilientImage
                   src={SCHOOL_CONTACT.logoUrl}
                   alt="RSV Group of Schools Official Logo"
                   width={44}

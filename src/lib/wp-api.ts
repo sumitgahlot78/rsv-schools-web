@@ -16,15 +16,10 @@ export function normalizeMediaUrl(url: string): string {
 }
 
 /**
- * Routes WordPress image URLs through the Cloudflare-cached /api/media proxy
- * so browsers never hit rsvschools.com TCP connection resets.
+ * Routes WordPress image URLs directly to the canonical rsvschools.com CDN.
  */
 export function proxyImageUrl(url: string): string {
-  const normalized = normalizeMediaUrl(url);
-  if (normalized.startsWith('https://rsvschools.com/wp-content/uploads/')) {
-    return `/api/media?url=${encodeURIComponent(normalized)}`;
-  }
-  return normalized;
+  return normalizeMediaUrl(url);
 }
 
 /**
