@@ -29,8 +29,13 @@ export function SiteHeader() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
+    const onOpenEnquiry = () => setEnquiryOpen(true);
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('rsv:open-enquiry', onOpenEnquiry);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('rsv:open-enquiry', onOpenEnquiry);
+    };
   }, []);
 
   useEffect(() => {
@@ -135,9 +140,10 @@ export function SiteHeader() {
             <Link
               href="/search"
               aria-label="Search RSV School"
-              className="p-2.5 text-[#172C50] hover:text-[#A92332] transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 text-xs font-semibold text-[#172C50] hover:text-[#A92332] transition-colors"
             >
               <Search className="w-4 h-4" />
+              <span className="hidden 2xl:inline">Search</span>
             </Link>
 
             <button
@@ -240,6 +246,24 @@ export function SiteHeader() {
               })}
 
               <div className="pt-3 flex flex-col gap-2">
+                <Link
+                  href="/search"
+                  onClick={() => setMobileOpen(false)}
+                  className="w-full inline-flex items-center justify-center gap-2 border border-[#E2E6EC] text-[#172C50] text-xs font-semibold uppercase tracking-[0.14em] py-3 hover:border-[#172C50]"
+                >
+                  <Search className="w-3.5 h-3.5" />
+                  <span>Search Website</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setEnquiryOpen(true);
+                  }}
+                  className="w-full text-center border border-[#172C50] text-[#172C50] text-xs font-semibold uppercase tracking-[0.14em] py-3"
+                >
+                  Quick Admission Enquiry
+                </button>
                 <Link
                   href="/aadmission-form"
                   className="w-full text-center bg-[#A92332] text-white text-xs font-semibold uppercase tracking-[0.14em] py-3"

@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title: 'Photo Gallery | RSV Group of Schools, Bikaner',
   description:
     'Explore campus life, cultural celebrations, laboratories, sports events, and student activities at RSV Group of Schools.',
+  alternates: { canonical: '/photo-gallery' },
 };
 
 const VERIFIED_CAMPUS_PHOTOS = [

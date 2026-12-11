@@ -1,18 +1,15 @@
 import type { PaginatedResponse, WPCategory, WPMedia, WPPage, WPPost } from '@/types/wordpress';
+import { getLocalMediaUrl } from '@/lib/media-resolver';
 
 const WP_API_BASE =
   process.env.NEXT_PUBLIC_WP_API_BASE || 'https://rsvschools.com/wp-json/wp/v2';
 
 /**
- * Rewrites legacy Hostinger staging URLs found in some WP content
- * back to the live production domain.
+ * Rewrites legacy Hostinger staging URLs to the live production domain
+ * and resolves WordPress uploads to local public/wp-content/uploads/ when present.
  */
 export function normalizeMediaUrl(url: string): string {
-  if (!url) return '';
-  return url.replace(
-    /https?:\/\/sienna-nightingale-994985\.hostingersite\.com/gi,
-    'https://rsvschools.com'
-  );
+  return getLocalMediaUrl(url);
 }
 
 /**

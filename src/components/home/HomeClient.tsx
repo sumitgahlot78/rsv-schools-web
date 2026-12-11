@@ -30,6 +30,8 @@ import {
   RevealSection,
 } from '@/components/motion/MotionPrimitives';
 import { OFFICIAL_DOCUMENTS, SCHOOL_CONTACT } from '@/lib/navigation';
+import { SCHOOL_HISTORY_TIMELINE } from '@/data/school-history';
+import { DemoBadge } from '@/components/ui/DemoBadge';
 
 export interface LeadershipProfile {
   role: string;
@@ -211,15 +213,15 @@ export function HomeClient({
                 <AnimatedCounter value={1959} />
               </div>
               <p className="text-xs uppercase tracking-[0.16em] text-[#525E70] mt-1 font-medium">
-                Year Established in Bikaner
+                Established in 1959 · Bikaner
               </p>
             </div>
             <div className="border-l-2 border-[#172C50] pl-5">
               <div className="font-serif-display text-3xl sm:text-4xl font-bold text-[#172C50]">
-                <AnimatedCounter value={65} suffix="+" />
+                Nursery – XII
               </div>
               <p className="text-xs uppercase tracking-[0.16em] text-[#525E70] mt-1 font-medium">
-                Years of Educational Legacy
+                Co-Educational English Medium
               </p>
             </div>
             <div className="border-l-2 border-[#A92332] pl-5">
@@ -263,31 +265,19 @@ export function HomeClient({
 
               {/* Verified Historical Timeline */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
-                {[
-                  {
-                    year: '1959',
-                    detail: 'Founded at Roshni Garh, Bikaner as a co-educational English-medium school.',
-                  },
-                  {
-                    year: '1990',
-                    detail: 'Affiliated with Rajasthan Board of Secondary Education (RBSE).',
-                  },
-                  {
-                    year: '1997',
-                    detail: 'Relocated to the modern JNV Colony campus with labs, auditorium & library.',
-                  },
-                  {
-                    year: '2005',
-                    detail: 'Granted CBSE Affiliation (No. 1730214) on April 1, 2005.',
-                  },
-                ].map((item) => (
+                {SCHOOL_HISTORY_TIMELINE.map((item) => (
                   <div
                     key={item.year}
                     className="bg-white p-5 border border-[#E2E6EC] border-t-2 border-t-[#172C50]"
                   >
-                    <span className="font-serif-display text-2xl font-bold text-[#A92332]">
-                      {item.year}
-                    </span>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-serif-display text-2xl font-bold text-[#A92332]">
+                        {item.year}
+                      </span>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#172C50]">
+                        {item.title}
+                      </span>
+                    </div>
                     <p className="text-sm text-[#525E70] mt-1.5 leading-relaxed">
                       {item.detail}
                     </p>
@@ -760,24 +750,30 @@ export function HomeClient({
                 {[
                   {
                     title: 'Affordability',
-                    desc: 'Quality CBSE education where dreams take flight without breaking the bank.',
+                    desc: 'Quality CBSE education meets affordability — where dreams take flight without breaking the bank.',
                   },
                   {
                     title: 'Rigorous Academics',
-                    desc: 'A culture of excellence where every lesson builds knowledge and personal growth.',
+                    desc: 'Fostering a culture of excellence where every lesson is a stepping stone in knowledge and personal growth.',
                   },
                   {
                     title: 'Inspiring Student Life',
-                    desc: 'Friendships, co-curricular clubs, and leadership shaping tomorrow’s citizens.',
+                    desc: 'Where friendships, knowledge, and dreams unite to shape the leaders of tomorrow.',
                   },
                   {
-                    title: 'Holistic & SMART Learning',
-                    desc: 'Personality development paired with interactive SMART Board classrooms.',
+                    title: 'Holistic Development',
+                    desc: 'Focusing on the overall personality growth of every student, nurturing individual strengths.',
                   },
-                ].map((pillar) => (
+                  {
+                    title: 'Innovative SMART Teaching',
+                    desc: 'Interactive SMART Board classrooms supporting engaging, modern instruction and concept clarity.',
+                  },
+                ].map((pillar, idx) => (
                   <div
                     key={pillar.title}
-                    className="bg-white border border-[#E2E6EC] p-5 border-l-2 border-l-[#A92332]"
+                    className={`bg-white border border-[#E2E6EC] p-5 border-l-2 border-l-[#A92332] ${
+                      idx === 4 ? 'sm:col-span-2' : ''
+                    }`}
                   >
                     <h3 className="font-serif-display text-xl font-bold text-[#172C50]">
                       {pillar.title}
@@ -793,7 +789,7 @@ export function HomeClient({
             <div className="lg:col-span-6 space-y-4">
               <div className="aspect-video bg-[#0E1C36] border border-[#E2E6EC] overflow-hidden shadow-lg">
                 <iframe
-                  src="https://www.youtube.com/embed/ZfWffGPXv9I"
+                  src="https://www.youtube-nocookie.com/embed/ZfWffGPXv9I?rel=0"
                   title="RSV Group of Schools Campus Film"
                   className="w-full h-full"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -806,40 +802,93 @@ export function HomeClient({
                   <Instagram className="w-4 h-4 text-[#A92332]" />
                   <span>Follow campus life &amp; reels on <strong>@rsvhrsec</strong></span>
                 </div>
-                <a
-                  href={SCHOOL_CONTACT.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-bold uppercase tracking-[0.14em] text-[#A92332] hover:text-[#172C50] inline-flex items-center gap-1"
-                >
-                  <span>Instagram</span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                <div className="flex items-center gap-4">
+                  <a
+                    href="https://youtu.be/ZfWffGPXv9I"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold uppercase tracking-[0.14em] text-[#172C50] hover:text-[#A92332] inline-flex items-center gap-1"
+                  >
+                    <span>Watch on YouTube</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={SCHOOL_CONTACT.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-bold uppercase tracking-[0.14em] text-[#A92332] hover:text-[#172C50] inline-flex items-center gap-1"
+                  >
+                    <span>Instagram</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
             </div>
           </RevealSection>
         </div>
       </section>
 
-      {/* 10. PHOTO GALLERY STRIP */}
+      {/* 9B. PARENT & ALUMNI STORIES PLACEHOLDER (No Fabricated Testimonials) */}
+      <section className="bg-white py-16 border-t border-[#E2E6EC]">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+          <div className="flex justify-center">
+            <DemoBadge variant="coming-soon" label="CONTENT PENDING APPROVAL" />
+          </div>
+          <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#172C50]">
+            Parent &amp; Alumni Stories Coming Soon
+          </h2>
+          <p className="text-sm sm:text-base text-[#525E70] max-w-2xl mx-auto leading-relaxed">
+            RSV Group of Schools publishes only verified parent and alumni
+            experiences. Approved testimonials from our Bikaner community will
+            appear here once cleared by school administration.
+          </p>
+          <div className="pt-2">
+            <Link
+              href="/rsv-alumni"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#A92332] hover:text-[#172C50]"
+            >
+              <span>Visit RSV Alumni Network</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. LIFE AT RSV — COMMUNITY SHOWCASE */}
       <section className="bg-white py-20 border-t border-[#E2E6EC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <RevealSection className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-            <div>
+            <div className="max-w-2xl">
               <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#A92332]">
-                Campus Moments
+                Campus &amp; Community
               </span>
-              <h2 className="font-serif-display text-3xl sm:text-4xl font-semibold text-[#172C50] mt-1">
-                Photo Gallery
+              <h2 className="font-serif-display text-3xl sm:text-5xl font-semibold text-[#172C50] mt-1">
+                Life at RSV
               </h2>
+              <p className="text-sm sm:text-base text-[#525E70] mt-2 leading-relaxed">
+                Discover the activities, achievements, celebrations, and
+                everyday moments that make our school community special.
+              </p>
             </div>
-            <Link
-              href="/photo-gallery"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#172C50] hover:text-[#A92332]"
-            >
-              <span>Open Full Gallery</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href={SCHOOL_CONTACT.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-[#E2E6EC] hover:border-[#A92332] px-4 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#172C50] hover:text-[#A92332] transition-colors"
+              >
+                <Instagram className="w-4 h-4 text-[#A92332]" />
+                <span>@rsvhrsec</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <Link
+                href="/photo-gallery"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#172C50] hover:text-[#A92332]"
+              >
+                <span>Open Full Gallery</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </RevealSection>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -879,18 +928,25 @@ export function HomeClient({
             </p>
           </div>
           <div className="flex flex-wrap gap-4 shrink-0">
-            <Link
-              href="/aadmission-form"
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('rsv:open-enquiry'))}
               className="bg-white text-[#172C50] hover:bg-[#FAF8F5] text-xs font-bold uppercase tracking-[0.16em] px-7 py-4 transition-colors inline-flex items-center gap-2"
             >
-              <span>Apply Online</span>
+              <span>Quick Enquiry</span>
               <ArrowRight className="w-4 h-4" />
+            </button>
+            <Link
+              href="/aadmission-form"
+              className="border border-white/50 hover:border-white hover:bg-white/10 text-white text-xs font-bold uppercase tracking-[0.16em] px-7 py-4 transition-colors"
+            >
+              Full Admission Form
             </Link>
             <Link
               href="/contact-us"
-              className="border border-white/50 hover:border-white hover:bg-white/10 text-white text-xs font-bold uppercase tracking-[0.16em] px-7 py-4 transition-colors"
+              className="border border-white/30 hover:border-white hover:bg-white/10 text-white text-xs font-bold uppercase tracking-[0.16em] px-6 py-4 transition-colors"
             >
-              Schedule Campus Visit
+              Schedule Visit
             </Link>
           </div>
         </div>

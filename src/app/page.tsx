@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import React from 'react';
 import {
   extractImagesFromHtml,
@@ -13,6 +14,10 @@ import {
   type HomeNewsItem,
   type LeadershipProfile,
 } from '@/components/home/HomeClient';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 export const revalidate = 300;
 

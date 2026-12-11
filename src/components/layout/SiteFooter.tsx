@@ -64,15 +64,12 @@ export function SiteFooter() {
               >
                 <Facebook className="w-4 h-4" />
               </a>
-              <a
-                href={SCHOOL_CONTACT.alumniPortal}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/rsv-alumni"
                 className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.14em] border border-white/20 px-3.5 py-2 hover:bg-white hover:text-[#172C50] transition-colors"
               >
-                <span>Alumni Portal</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
+                <span>Alumni Network</span>
+              </Link>
             </div>
           </div>
 

@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ExternalLink, Users, ArrowRight } from 'lucide-react';
+import { Users } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
-import { SCHOOL_CONTACT } from '@/lib/navigation';
+import { AlumniPortalClient } from '@/components/alumni/AlumniPortalClient';
+import { AlumniStatusCard } from '@/components/alumni/AlumniStatusCard';
+import { DemoBadge } from '@/components/ui/DemoBadge';
 
 export const metadata: Metadata = {
   title: 'RSV Alumni Network | RSV Group of Schools, Bikaner',
   description:
-    'Connect with the RSV Group of Schools Alumni community, watch Alumni Meet 2025 highlights, and access the Alumni Portal.',
+    'Connect with the RSV Group of Schools Alumni community, watch Alumni Meet 2025 highlights, and check portal availability.',
+  alternates: { canonical: '/rsv-alumni' },
 };
 
 export default function AlumniPage() {
@@ -36,6 +38,9 @@ export default function AlumniPage() {
           </div>
 
           <div className="lg:col-span-5 space-y-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <DemoBadge variant="official" label="OFFICIAL ALUMNI MEET 2025" />
+            </div>
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-[#A92332]">
               <Users className="w-4 h-4" />
               <span>Alumni Meet 2025</span>
@@ -46,29 +51,13 @@ export default function AlumniPage() {
             <p className="text-sm sm:text-base text-[#525E70] leading-relaxed">
               The first-ever Alumni Meet of RSV Group of Schools brought
               together former students, faculty, and leadership in Bikaner.
-              Access the dedicated Alumni Portal or reach out to our office to
-              update your alumni profile.
             </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <a
-                href={SCHOOL_CONTACT.alumniPortal}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 bg-[#172C50] hover:bg-[#A92332] text-white text-xs font-bold uppercase tracking-[0.15em] px-6 py-3.5 transition-colors"
-              >
-                <span>Open Alumni Portal</span>
-                <ExternalLink className="w-3.5 h-3.5" />
-              </a>
-              <Link
-                href="/contact-us"
-                className="inline-flex items-center gap-2 border border-[#E2E6EC] hover:border-[#172C50] text-[#172C50] text-xs font-bold uppercase tracking-[0.15em] px-6 py-3.5 transition-colors"
-              >
-                <span>Contact Alumni Desk</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+
+            <AlumniStatusCard />
           </div>
         </div>
+
+        <AlumniPortalClient />
       </div>
     </div>
   );

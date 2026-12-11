@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Careers & Recruitment | RSV Group of Schools, Bikaner',
   description:
     'Join the faculty and staff at RSV Group of Schools, Bikaner. Submit your resume and application online.',
+  alternates: { canonical: '/careers' },
 };
 
 export default function CareersPage() {

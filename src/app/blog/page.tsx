@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   title: 'News, Events & Achievements | RSV Group of Schools, Bikaner',
   description:
     'Latest campus news, cultural events, sports meet highlights, and student achievements at RSV Group of Schools.',
+  alternates: { canonical: '/blog' },
 };
 
 export default async function BlogPage({

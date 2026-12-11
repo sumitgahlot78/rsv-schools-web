@@ -2,15 +2,13 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
+import { QuickContactBar } from '@/components/ui/QuickContactBar';
 import { SCHOOL_CONTACT } from '@/lib/navigation';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://rsv.journeysafari.com';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: './',
-  },
   title: 'RSV Group of Schools, Bikaner | CBSE Education & Holistic Excellence Since 1959',
   description:
     'Established in 1959, RSV Group of Schools in Bikaner (CBSE Affiliation No. 1730214) offers quality co-educational English-medium education from Nursery to Class XII.',
@@ -31,6 +29,13 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'RSV Group of Schools, Bikaner | CBSE Education & Holistic Excellence Since 1959',
+    description:
+      'Established in 1959, RSV Group of Schools in Bikaner (CBSE Affiliation No. 1730214) offers quality co-educational English-medium education from Nursery to Class XII.',
+    images: [SCHOOL_CONTACT.faviconUrl],
+  },
 };
 
 const SCHOOL_JSON_LD = {
@@ -38,7 +43,13 @@ const SCHOOL_JSON_LD = {
   '@type': 'School',
   name: SCHOOL_CONTACT.name,
   url: SITE_URL,
+  logo: SCHOOL_CONTACT.logoUrl,
   foundingDate: '1959',
+  identifier: {
+    '@type': 'PropertyValue',
+    name: 'CBSE Affiliation Number',
+    value: SCHOOL_CONTACT.cbseAffiliation,
+  },
   telephone: SCHOOL_CONTACT.admissionPhone,
   email: SCHOOL_CONTACT.email,
   address: {
@@ -68,13 +79,16 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHOOL_JSON_LD) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(SCHOOL_JSON_LD).replace(/</g, '\\u003c'),
+          }}
         />
       </head>
       <body className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#141B29]">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <QuickContactBar />
       </body>
     </html>
   );

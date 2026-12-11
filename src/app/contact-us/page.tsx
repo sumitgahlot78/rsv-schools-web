@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Contact Us | RSV Group of Schools, Bikaner',
   description:
     'Get in touch with RSV Group of Schools, Bikaner. View campus address, office, admission, and HR phone numbers, and campus map.',
+  alternates: { canonical: '/contact-us' },
 };
 
 const MAP_EMBED =

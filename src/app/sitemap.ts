@@ -29,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...pageEntries,
     ...postEntries,
-    { url: `${baseUrl}/search`, changeFrequency: 'weekly', priority: 0.5 },
+    { url: `${baseUrl}/notices`, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${baseUrl}/rsv-alumni`, changeFrequency: 'monthly', priority: 0.6 },
   ];
 }

@@ -20,6 +20,7 @@ export const SCHOOL_CONTACT = {
   facebook: 'https://www.facebook.com/RSVHrSec/',
   payFeePortal: 'https://app.studybase.in/login',
   alumniPortal: 'https://alumni.rsvschools.com/',
+  alumniPortalAvailable: false,
   prospectusPdf:
     'https://rsvschools.com/wp-content/uploads/2026/02/RSV-prospectus_20260210_125441_0000.pdf',
   prePrimaryProspectusPdf:
@@ -86,6 +87,7 @@ export const PRIMARY_NAV: NavItem[] = [
     children: [
       { label: 'Admission Procedure', href: '/procedure' },
       { label: 'Online Admission Form', href: '/aadmission-form' },
+      { label: 'Application Tracker (Demo)', href: '/admissions/tracker' },
       { label: 'Fee Structure', href: '/fee-structure' },
       { label: 'Pay Fee Online', href: '/pay-fee' },
       { label: 'Book List 2026–27', href: '/book-list-2025-26' },
@@ -97,6 +99,8 @@ export const PRIMARY_NAV: NavItem[] = [
     href: '/mandatory-public-disclosure',
     children: [
       { label: 'Mandatory Public Disclosure', href: '/mandatory-public-disclosure' },
+      { label: 'Notices & Exam Schedule', href: '/notices' },
+      { label: 'Parent & Student Portal', href: '/portal' },
       { label: 'News & Blog', href: '/blog' },
       { label: 'Photo Gallery', href: '/photo-gallery' },
       { label: 'School & Holiday Calendars', href: '/school-calendar' },

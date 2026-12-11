@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: 'Mandatory Public Disclosure & Official Documents | RSV Group of Schools',
   description:
     'CBSE SARAS 7.0 Mandatory Public Disclosure, affiliation certificates, safety NOCs, SMC, PTA, annual report, and official school circulars.',
+  alternates: { canonical: '/mandatory-public-disclosure' },
 };
 
 export default async function MandatoryDisclosurePage() {

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: 'Online Admission Form | RSV Group of Schools, Bikaner',
   description:
     'Apply online for admission to RSV Group of Schools, Bikaner (Nursery to Class IX & XI). Download the school prospectus and submit your registration.',
+  alternates: { canonical: '/aadmission-form' },
 };
 
 export default function AdmissionFormPage() {

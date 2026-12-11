@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   title: 'Pay Fee Online | RSV Group of Schools, Bikaner',
   description:
     'Pay school fees online securely via the Studybase student portal for RSV Group of Schools, Bikaner.',
+  alternates: { canonical: '/pay-fee' },
 };
 
 export default async function PayFeePage() {
