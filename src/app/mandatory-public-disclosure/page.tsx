@@ -18,8 +18,12 @@ export const metadata: Metadata = {
 
 export default async function MandatoryDisclosurePage() {
   const [page, pdfMedia] = await Promise.all([
-    getPageBySlug('mandatory-public-disclosure'),
-    getMediaPage(1, 100, 'application/pdf'),
+    getPageBySlug('mandatory-public-disclosure').catch(() => null),
+    getMediaPage(1, 100, 'application/pdf').catch(() => ({
+      items: [],
+      total: 0,
+      totalPages: 1,
+    })),
   ]);
 
   const parsed = parseWordPressContent(page?.content.rendered || '');

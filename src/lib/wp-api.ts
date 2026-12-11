@@ -53,16 +53,18 @@ export function extractImagesFromHtml(html: string): string[] {
   return [...new Set(urls)];
 }
 
-async function wpFetch<T>(path: string, revalidate = 300, retries = 3): Promise<T> {
+async function wpFetchResponse(path: string, revalidate = 300, retries = 3): Promise<Response> {
   let lastError: Error | null = null;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(`${WP_API_BASE}${path}`, {
         next: { revalidate },
-        headers: { Accept: 'application/json' },
+        headers: {
+          Accept: 'application/json',
+        },
       });
       if (res.ok) {
-        return (await res.json()) as T;
+        return res;
       }
       lastError = new Error(`WordPress API error ${res.status} on ${path}`);
       if (res.status < 500 && res.status !== 429) {
@@ -76,6 +78,11 @@ async function wpFetch<T>(path: string, revalidate = 300, retries = 3): Promise<
     }
   }
   throw lastError ?? new Error(`WordPress API failed on ${path}`);
+}
+
+async function wpFetch<T>(path: string, revalidate = 300, retries = 3): Promise<T> {
+  const res = await wpFetchResponse(path, revalidate, retries);
+  return (await res.json()) as T;
 }
 
 export async function getPageBySlug(slug: string): Promise<WPPage | null> {
@@ -111,13 +118,7 @@ export async function getPagesBySlugs(slugs: string[]): Promise<Record<string, W
 }
 
 export async function getPosts(page = 1, perPage = 10): Promise<PaginatedResponse<WPPost>> {
-  const res = await fetch(
-    `${WP_API_BASE}/posts?_embed&per_page=${perPage}&page=${page}`,
-    { next: { revalidate: 300 }, headers: { Accept: 'application/json' } }
-  );
-  if (!res.ok) {
-    throw new Error(`Failed to fetch posts (${res.status})`);
-  }
+  const res = await wpFetchResponse(`/posts?_embed&per_page=${perPage}&page=${page}`, 300);
   const items = (await res.json()) as WPPost[];
   const total = parseInt(res.headers.get('x-wp-total') || String(items.length), 10);
   const totalPages = parseInt(res.headers.get('x-wp-totalpages') || '1', 10);
@@ -130,13 +131,7 @@ export async function getMediaPage(
   mimeType?: string
 ): Promise<PaginatedResponse<WPMedia>> {
   const mimeParam = mimeType ? `&mime_type=${encodeURIComponent(mimeType)}` : '';
-  const res = await fetch(
-    `${WP_API_BASE}/media?per_page=${perPage}&page=${page}${mimeParam}`,
-    { next: { revalidate: 600 }, headers: { Accept: 'application/json' } }
-  );
-  if (!res.ok) {
-    throw new Error(`Failed to fetch media (${res.status})`);
-  }
+  const res = await wpFetchResponse(`/media?per_page=${perPage}&page=${page}${mimeParam}`, 600);
   const items = (await res.json()) as WPMedia[];
   const total = parseInt(res.headers.get('x-wp-total') || String(items.length), 10);
   const totalPages = parseInt(res.headers.get('x-wp-totalpages') || '1', 10);

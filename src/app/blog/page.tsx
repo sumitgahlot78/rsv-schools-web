@@ -28,8 +28,8 @@ export default async function BlogPage({
   const currentPage = Math.max(1, parseInt(pageParam || '1', 10) || 1);
 
   const [postsRes, categories] = await Promise.all([
-    getPosts(currentPage, 9),
-    getCategories(),
+    getPosts(currentPage, 9).catch(() => ({ items: [], total: 0, totalPages: 1 })),
+    getCategories().catch(() => []),
   ]);
 
   return (

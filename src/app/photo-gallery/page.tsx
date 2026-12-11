@@ -20,7 +20,11 @@ export default async function PhotoGalleryPage({
   const { page: pageParam } = await searchParams;
   const currentPage = Math.max(1, parseInt(pageParam || '1', 10) || 1);
 
-  const mediaRes = await getMediaPage(currentPage, 24, 'image/jpeg');
+  const mediaRes = await getMediaPage(currentPage, 24, 'image/jpeg').catch(() => ({
+    items: [],
+    total: 0,
+    totalPages: 1,
+  }));
   const items = mediaRes.items.map((m) => ({
     id: m.id,
     url: normalizeMediaUrl(m.source_url),

@@ -86,6 +86,7 @@ export function HomeClient({
             alt="RSV Group of Schools Campus in Bikaner"
             fill
             priority
+            fetchPriority="high"
             className="object-cover object-center opacity-40"
             sizes="100vw"
           />
@@ -382,6 +383,7 @@ export function HomeClient({
                     src={currentLeader.image}
                     alt={currentLeader.name}
                     fill
+                    loading="eager"
                     className="object-cover object-top"
                     sizes="(max-width: 1024px) 100vw, 33vw"
                   />
