@@ -25,9 +25,15 @@ export const SCHOOL_CONTACT = {
   prePrimaryProspectusPdf:
     'https://rsvschools.com/wp-content/uploads/2025/06/RSV-Prospectus-Pre-Primary-14.02.25.pdf',
   logoUrl:
-    'https://rsvschools.com/wp-content/uploads/2025/06/RSV_FINAL_LOGO_JPG_FILE___2_-removebg-preview-1-2-1.png',
+    '/api/media?url=' +
+    encodeURIComponent(
+      'https://rsvschools.com/wp-content/uploads/2025/06/RSV_FINAL_LOGO_JPG_FILE___2_-removebg-preview-1-2-1.png'
+    ),
   faviconUrl:
-    'https://rsvschools.com/wp-content/uploads/2025/06/cropped-RSV_FINAL_LOGO_JPG_FILE___2_-removebg-preview-1.png',
+    '/api/media?url=' +
+    encodeURIComponent(
+      'https://rsvschools.com/wp-content/uploads/2025/06/cropped-RSV_FINAL_LOGO_JPG_FILE___2_-removebg-preview-1.png'
+    ),
 };
 
 export const PRIMARY_NAV: NavItem[] = [

@@ -16,6 +16,18 @@ export function normalizeMediaUrl(url: string): string {
 }
 
 /**
+ * Routes WordPress image URLs through the Cloudflare-cached /api/media proxy
+ * so browsers never hit rsvschools.com TCP connection resets.
+ */
+export function proxyImageUrl(url: string): string {
+  const normalized = normalizeMediaUrl(url);
+  if (normalized.startsWith('https://rsvschools.com/wp-content/uploads/')) {
+    return `/api/media?url=${encodeURIComponent(normalized)}`;
+  }
+  return normalized;
+}
+
+/**
  * Strips HTML tags and decodes common HTML entities for clean plain text.
  */
 export function stripHtml(html: string): string {
@@ -49,7 +61,8 @@ export function extractImagesFromHtml(html: string): string[] {
         u.startsWith('http') &&
         !u.includes('elementor/assets/images/placeholder.png') &&
         !u.startsWith('data:')
-    );
+    )
+    .map((u) => proxyImageUrl(u));
   return [...new Set(urls)];
 }
 

@@ -5,7 +5,7 @@ import {
   getPagesBySlugs,
   getPagesCount,
   getPosts,
-  normalizeMediaUrl,
+  proxyImageUrl,
   stripHtml,
 } from '@/lib/wp-api';
 import {
@@ -46,11 +46,11 @@ export default async function HomePage() {
   const heroImage =
     homeImages.find((u) => u.includes('85-scaled')) ||
     homeImages[1] ||
-    'https://rsvschools.com/wp-content/uploads/2026/02/85-scaled.jpg';
+    proxyImageUrl('https://rsvschools.com/wp-content/uploads/2026/02/85-scaled.jpg');
 
   const aboutImage =
     aboutImages[0] ||
-    'https://rsvschools.com/wp-content/uploads/2026/02/rsv-school-1-768x576.jpg';
+    proxyImageUrl('https://rsvschools.com/wp-content/uploads/2026/02/rsv-school-1-768x576.jpg');
 
   const buildLeader = (
     slug: string,
@@ -71,7 +71,7 @@ export default async function HomePage() {
       name,
       quote: quote || '',
       message: cleaned.slice(0, 420) + (cleaned.length > 420 ? '…' : ''),
-      image: imgs[0] || fallbackImg,
+      image: imgs[0] || proxyImageUrl(fallbackImg),
       href: `/${slug}`,
     };
   };
@@ -108,7 +108,7 @@ export default async function HomePage() {
   ];
 
   const facilityImg = (slug: string, fallback: string) =>
-    extractImagesFromHtml(pagesMap[slug]?.content.rendered || '')[0] || fallback;
+    extractImagesFromHtml(pagesMap[slug]?.content.rendered || '')[0] || proxyImageUrl(fallback);
 
   const facilities = [
     {
@@ -194,26 +194,28 @@ export default async function HomePage() {
       slug: post.slug,
       title: stripHtml(post.title.rendered),
       date: post.date,
-      image: normalizeMediaUrl(embeddedMedia || contentImgs[0] || heroImage),
+      image: embeddedMedia ? proxyImageUrl(embeddedMedia) : contentImgs[0] || heroImage,
       excerpt: contentText.slice(0, 140),
     };
   });
 
   const galleryImages = mediaRes.items
-    .map((m) => normalizeMediaUrl(m.source_url))
+    .map((m) => proxyImageUrl(m.source_url))
     .filter((url) => url && !url.includes('WhatsApp-Image-2026-05'))
     .slice(0, 8);
 
   const boardResults = [
     {
       label: 'Class X CBSE Board Result',
-      image:
-        'https://rsvschools.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-26-at-10.54.18-AM.jpeg',
+      image: proxyImageUrl(
+        'https://rsvschools.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-26-at-10.54.18-AM.jpeg'
+      ),
     },
     {
       label: 'Class XII CBSE Board Result',
-      image:
-        'https://rsvschools.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-25-at-2.34.00-PM-2.jpeg',
+      image: proxyImageUrl(
+        'https://rsvschools.com/wp-content/uploads/2026/05/WhatsApp-Image-2026-05-25-at-2.34.00-PM-2.jpeg'
+      ),
     },
   ];
 

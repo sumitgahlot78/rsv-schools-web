@@ -7,7 +7,7 @@ import {
   extractImagesFromHtml,
   getCategories,
   getPosts,
-  normalizeMediaUrl,
+  proxyImageUrl,
   stripHtml,
 } from '@/lib/wp-api';
 
@@ -70,9 +70,9 @@ export default async function BlogPage({
             {postsRes.items.map((post) => {
               const featured = post._embedded?.['wp:featuredmedia']?.[0]?.source_url;
               const contentImg = extractImagesFromHtml(post.content.rendered)[0];
-              const image = normalizeMediaUrl(
-                featured || contentImg || 'https://rsvschools.com/wp-content/uploads/2026/02/85-scaled.jpg'
-              );
+              const image = featured
+                ? proxyImageUrl(featured)
+                : contentImg || proxyImageUrl('https://rsvschools.com/wp-content/uploads/2026/02/85-scaled.jpg');
               const excerpt = stripHtml(post.content.rendered).slice(0, 160);
 
               return (

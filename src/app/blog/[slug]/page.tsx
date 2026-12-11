@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
 import { RichContentRenderer } from '@/components/ui/RichContentRenderer';
-import { getPostBySlug, normalizeMediaUrl, stripHtml } from '@/lib/wp-api';
+import { getPostBySlug, proxyImageUrl, stripHtml } from '@/lib/wp-api';
 import { parseWordPressContent } from '@/lib/content-parser';
 
 export const revalidate = 300;
@@ -37,7 +37,7 @@ export default async function BlogPostDetailPage({
   const title = stripHtml(post.title.rendered);
   const parsed = parseWordPressContent(post.content.rendered);
   const featured = post._embedded?.['wp:featuredmedia']?.[0]?.source_url;
-  const heroImg = featured ? normalizeMediaUrl(featured) : null;
+  const heroImg = featured ? proxyImageUrl(featured) : null;
 
   return (
     <div className="bg-[#FAF8F5] min-h-screen">

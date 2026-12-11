@@ -2,20 +2,20 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
+import { SCHOOL_CONTACT } from '@/lib/navigation';
 
 export const metadata: Metadata = {
   title: 'RSV Group of Schools, Bikaner | CBSE Education & Holistic Excellence Since 1959',
   description:
     'Established in 1959, RSV Group of Schools in Bikaner (CBSE Affiliation No. 1730214) offers quality co-educational English-medium education from Nursery to Class XII.',
   icons: {
-    icon: 'https://rsvschools.com/wp-content/uploads/2025/06/cropped-RSV_FINAL_LOGO_JPG_FILE___2_-removebg-preview-1.png',
-    apple:
-      'https://rsvschools.com/wp-content/uploads/2025/06/cropped-RSV_FINAL_LOGO_JPG_FILE___2_-removebg-preview-1.png',
+    icon: SCHOOL_CONTACT.faviconUrl,
+    apple: SCHOOL_CONTACT.faviconUrl,
   },
   openGraph: {
     images: [
       {
-        url: 'https://rsvschools.com/wp-content/uploads/2025/06/cropped-RSV_FINAL_LOGO_JPG_FILE___2_-removebg-preview-1.png',
+        url: SCHOOL_CONTACT.faviconUrl,
         width: 512,
         height: 512,
         alt: 'RSV Group of Schools Official Logo',

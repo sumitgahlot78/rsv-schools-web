@@ -6,7 +6,7 @@ import {
   extractImagesFromHtml,
   getMediaPage,
   getPageBySlug,
-  normalizeMediaUrl,
+  proxyImageUrl,
   stripHtml,
 } from '@/lib/wp-api';
 
@@ -34,7 +34,7 @@ export default async function PhotoGalleryPage({
 
   let items = mediaRes.items.map((m) => ({
     id: m.id,
-    url: normalizeMediaUrl(m.source_url),
+    url: proxyImageUrl(m.source_url),
     title: stripHtml(m.title.rendered) || 'Campus Moment',
   }));
 

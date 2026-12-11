@@ -1,4 +1,4 @@
-import { normalizeMediaUrl, stripHtml } from '@/lib/wp-api';
+import { normalizeMediaUrl, proxyImageUrl, stripHtml } from '@/lib/wp-api';
 
 export interface ParsedTable {
   headers: string[];
@@ -89,7 +89,8 @@ export function parseWordPressContent(html: string): ParsedContent {
         u.startsWith('http') &&
         !u.includes('elementor/assets/images/placeholder.png') &&
         !u.startsWith('data:')
-    );
+    )
+    .map((u) => proxyImageUrl(u));
 
   // PDF Links
   const pdfMap = new Map<string, string>();
