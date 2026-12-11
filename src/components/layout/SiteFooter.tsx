@@ -1,4 +1,5 @@
 import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   MapPin,
@@ -19,13 +20,14 @@ export function SiteFooter() {
           {/* Institutional Identity */}
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center gap-3.5">
-              <div className="w-11 h-11 bg-[#A92332] text-white flex flex-col items-center justify-center">
-                <span className="font-serif-display text-lg font-bold leading-none">
-                  RSV
-                </span>
-                <span className="text-[8px] tracking-[0.2em] uppercase mt-0.5">
-                  1959
-                </span>
+              <div className="w-12 h-12 bg-white p-1 flex items-center justify-center shrink-0">
+                <Image
+                  src={SCHOOL_CONTACT.logoUrl}
+                  alt="RSV Group of Schools Official Logo"
+                  width={44}
+                  height={44}
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div>
                 <h3 className="font-serif-display text-2xl font-bold text-white">

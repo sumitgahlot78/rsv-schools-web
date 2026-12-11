@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -94,14 +95,14 @@ export function SiteHeader() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-6">
           {/* Brand Lockup */}
           <Link href="/" className="flex items-center gap-3.5 group shrink-0">
-            <div className="w-11 h-11 bg-[#172C50] text-white flex flex-col items-center justify-center border-b-4 border-[#A92332] transition-transform duration-300 group-hover:scale-[1.03]">
-              <span className="font-serif-display text-lg font-bold leading-none tracking-wider">
-                RSV
-              </span>
-              <span className="text-[8px] tracking-[0.2em] uppercase text-white/80 mt-0.5">
-                1959
-              </span>
-            </div>
+            <Image
+              src={SCHOOL_CONTACT.logoUrl}
+              alt="RSV Group of Schools Official Logo"
+              width={48}
+              height={48}
+              priority
+              className="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
+            />
             <div className="flex flex-col">
               <span className="font-serif-display text-xl sm:text-2xl font-bold text-[#172C50] leading-tight tracking-tight">
                 RSV Group of Schools
