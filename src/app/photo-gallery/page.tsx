@@ -2,7 +2,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHero } from '@/components/ui/PageHero';
 import { GalleryClient } from '@/components/gallery/GalleryClient';
-import { getMediaPage, normalizeMediaUrl, stripHtml } from '@/lib/wp-api';
+import {
+  extractImagesFromHtml,
+  getMediaPage,
+  getPageBySlug,
+  normalizeMediaUrl,
+  stripHtml,
+} from '@/lib/wp-api';
 
 export const revalidate = 300;
 
@@ -25,18 +31,31 @@ export default async function PhotoGalleryPage({
     total: 0,
     totalPages: 1,
   }));
-  const items = mediaRes.items.map((m) => ({
+
+  let items = mediaRes.items.map((m) => ({
     id: m.id,
     url: normalizeMediaUrl(m.source_url),
     title: stripHtml(m.title.rendered) || 'Campus Moment',
   }));
+
+  if (items.length === 0) {
+    const galleryPage = await getPageBySlug('photo-gallery').catch(() => null);
+    const pageImgs = extractImagesFromHtml(galleryPage?.content.rendered || '');
+    items = pageImgs.map((url, idx) => ({
+      id: idx + 1,
+      url,
+      title: `RSV Campus Moment ${idx + 1}`,
+    }));
+  }
+
+  const totalDisplay = mediaRes.total || items.length;
 
   return (
     <div className="bg-[#FAF8F5] min-h-screen">
       <PageHero
         eyebrow="Visual Archive"
         title="Campus Photo Gallery"
-        description={`Browse ${mediaRes.total} curated photographs from campus events, sports meets, and student activities.`}
+        description={`Browse ${totalDisplay} curated photographs from campus events, sports meets, and student activities.`}
         breadcrumbs={[
           { label: 'Home', href: '/' },
           { label: 'Photo Gallery' },
