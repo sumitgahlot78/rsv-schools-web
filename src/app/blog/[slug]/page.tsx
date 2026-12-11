@@ -22,6 +22,9 @@ export async function generateMetadata({
   return {
     title: `${title} | RSV Group of Schools`,
     description: stripHtml(post.content.rendered).slice(0, 155),
+    alternates: {
+      canonical: `/blog/${slug}`,
+    },
   };
 }
 

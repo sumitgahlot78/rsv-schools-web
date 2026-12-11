@@ -1,0 +1,12 @@
+# Missing Content Report — Website A (`rsv.journeysafari.com`)
+
+| # | Page / Section | Website B Source | Website A URL | Missing / Incomplete Information | Recommended Improvement | Priority | Complexity |
+| :---: | :--- | :--- | :--- | :--- | :--- | :---: | :---: |
+| 1 | **Homepage — Why Choose RSV (5 Pillars)** | `https://rsvschools.com/` (`home` `2403`) | `https://rsv.journeysafari.com/` | 5 institutional pillars (*Affordability*, *Academics*, *Inspiring Student Life*, *Holistic Development*, *Innovative SMART Board Teaching*) are not shown as a dedicated section | Add a dedicated editorial 5-pillar section on `/` using the exact verified descriptions | P1 | Low |
+| 2 | **Homepage — Campus Video** | `https://rsvschools.com/` (`https://youtu.be/ZfWffGPXv9I`) | `https://rsv.journeysafari.com/` | Official campus overview YouTube video is not embedded on Homepage | Embed `https://www.youtube.com/embed/ZfWffGPXv9I` in the Campus / Heritage section | P1 | Low |
+| 3 | **SEO — Canonical URLs & `metadataBase`** | `https://rsvschools.com/` (Rank Math) | All 45 pages | `alternates.canonical` and `metadataBase` are missing (`45/45` pages) | Set `metadataBase` in `layout.tsx` and `alternates.canonical` on all routes | P1 | Low |
+| 4 | **SEO — School JSON-LD Schema** | `https://rsvschools.com/` | `https://rsv.journeysafari.com/` | No `EducationalOrganization` / `School` structured data | Add verified JSON-LD schema in `layout.tsx` (Address, Phone, Email, 1959, CBSE `1730214`) | P1 | Low |
+| 5 | **Header — Search Access** | WordPress `?s=` | `https://rsv.journeysafari.com/search` | `/search` page exists but has no button/link in `SiteHeader.tsx` | Add a clean Search icon link in `SiteHeader.tsx` | P2 | Low |
+| 6 | **Global Quick Enquiry Modal** | `brave_popup_3892` | Global | No quick modal enquiry trigger without leaving current page | Add a lightweight `QuickEnquiryModal` component accessible from Header/CTA | P2 | Medium |
+| 7 | **Custom 404 Page** | WP 404 | `/_not-found` | Default Next.js unstyled 404 | Add branded `src/app/not-found.tsx` with navigation & search links | P2 | Low |
+| 8 | **Local `public/wp-content/uploads/`** | Hostinger `rsvschools.com` | `public/wp-content/uploads/` | `0` local files; Hostinger drops concurrent image requests (`ERR_CONNECTION_RESET`) | Copy `wp-content/uploads/` from Hostinger File Manager into `public/` | P0 | Low (Requires Hostinger) |

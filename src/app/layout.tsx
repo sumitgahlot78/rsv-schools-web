@@ -4,7 +4,13 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SCHOOL_CONTACT } from '@/lib/navigation';
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://rsv.journeysafari.com';
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: './',
+  },
   title: 'RSV Group of Schools, Bikaner | CBSE Education & Holistic Excellence Since 1959',
   description:
     'Established in 1959, RSV Group of Schools in Bikaner (CBSE Affiliation No. 1730214) offers quality co-educational English-medium education from Nursery to Class XII.',
@@ -13,6 +19,9 @@ export const metadata: Metadata = {
     apple: SCHOOL_CONTACT.faviconUrl,
   },
   openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    siteName: SCHOOL_CONTACT.name,
     images: [
       {
         url: SCHOOL_CONTACT.faviconUrl,
@@ -22,6 +31,25 @@ export const metadata: Metadata = {
       },
     ],
   },
+};
+
+const SCHOOL_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'School',
+  name: SCHOOL_CONTACT.name,
+  url: SITE_URL,
+  foundingDate: '1959',
+  telephone: SCHOOL_CONTACT.admissionPhone,
+  email: SCHOOL_CONTACT.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '5-D-97, Sector 5, Jai Narayan Vyas Colony',
+    addressLocality: 'Bikaner',
+    addressRegion: 'Rajasthan',
+    postalCode: '334001',
+    addressCountry: 'IN',
+  },
+  sameAs: [SCHOOL_CONTACT.instagram, SCHOOL_CONTACT.facebook],
 };
 
 export default function RootLayout({
@@ -37,6 +65,10 @@ export default function RootLayout({
         <link
           href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
           rel="stylesheet"
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SCHOOL_JSON_LD) }}
         />
       </head>
       <body className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#141B29]">

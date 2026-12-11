@@ -16,6 +16,7 @@ import {
   ExternalLink,
   FileText,
   GraduationCap,
+  Instagram,
   Microscope,
   Music,
   Play,
@@ -744,7 +745,83 @@ export function HomeClient({
         </div>
       </section>
 
-      {/* 9. PHOTO GALLERY STRIP */}
+      {/* 9. WHY CHOOSE RSV & CAMPUS FILM (Missing Website B Content Migrated) */}
+      <section className="py-20 lg:py-24 bg-[#FAF8F5] border-t border-[#E2E6EC]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+          <RevealSection className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#A92332]">
+                Why Choose RSV School Bikaner
+              </span>
+              <h2 className="font-serif-display text-3xl sm:text-5xl font-semibold text-[#172C50] leading-[1.1]">
+                One of the Largest, Most Diverse Schools in Bikaner
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                {[
+                  {
+                    title: 'Affordability',
+                    desc: 'Quality CBSE education where dreams take flight without breaking the bank.',
+                  },
+                  {
+                    title: 'Rigorous Academics',
+                    desc: 'A culture of excellence where every lesson builds knowledge and personal growth.',
+                  },
+                  {
+                    title: 'Inspiring Student Life',
+                    desc: 'Friendships, co-curricular clubs, and leadership shaping tomorrow’s citizens.',
+                  },
+                  {
+                    title: 'Holistic & SMART Learning',
+                    desc: 'Personality development paired with interactive SMART Board classrooms.',
+                  },
+                ].map((pillar) => (
+                  <div
+                    key={pillar.title}
+                    className="bg-white border border-[#E2E6EC] p-5 border-l-2 border-l-[#A92332]"
+                  >
+                    <h3 className="font-serif-display text-xl font-bold text-[#172C50]">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#525E70] mt-1.5 leading-relaxed">
+                      {pillar.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 space-y-4">
+              <div className="aspect-video bg-[#0E1C36] border border-[#E2E6EC] overflow-hidden shadow-lg">
+                <iframe
+                  src="https://www.youtube.com/embed/ZfWffGPXv9I"
+                  title="RSV Group of Schools Campus Film"
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3 bg-white border border-[#E2E6EC] px-5 py-3.5">
+                <div className="flex items-center gap-2.5 text-sm font-medium text-[#172C50]">
+                  <Instagram className="w-4 h-4 text-[#A92332]" />
+                  <span>Follow campus life &amp; reels on <strong>@rsvhrsec</strong></span>
+                </div>
+                <a
+                  href={SCHOOL_CONTACT.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-bold uppercase tracking-[0.14em] text-[#A92332] hover:text-[#172C50] inline-flex items-center gap-1"
+                >
+                  <span>Instagram</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </RevealSection>
+        </div>
+      </section>
+
+      {/* 10. PHOTO GALLERY STRIP */}
       <section className="bg-white py-20 border-t border-[#E2E6EC]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <RevealSection className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">

@@ -215,6 +215,9 @@ export async function generateMetadata({
   return {
     title: `${title} | RSV Group of Schools, Bikaner`,
     description: desc || `${title} — RSV Group of Schools, Bikaner (CBSE Affiliation No. 1730214).`,
+    alternates: {
+      canonical: `/${slug}`,
+    },
   };
 }
 

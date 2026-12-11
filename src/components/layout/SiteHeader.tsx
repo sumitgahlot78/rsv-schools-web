@@ -14,8 +14,10 @@ import {
   FileCheck2,
   ExternalLink,
   ArrowUpRight,
+  Search,
 } from 'lucide-react';
 import { PRIMARY_NAV, SCHOOL_CONTACT, type NavItem } from '@/lib/navigation';
+import { QuickEnquiryModal } from '@/components/forms/QuickEnquiryModal';
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -23,6 +25,7 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
+  const [enquiryOpen, setEnquiryOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -127,8 +130,24 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          {/* Desktop CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3">
+          {/* Desktop CTA + Search + Mobile Toggle */}
+          <div className="flex items-center gap-2.5">
+            <Link
+              href="/search"
+              aria-label="Search RSV School"
+              className="p-2.5 text-[#172C50] hover:text-[#A92332] transition-colors"
+            >
+              <Search className="w-4 h-4" />
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setEnquiryOpen(true)}
+              className="hidden md:inline-flex items-center border border-[#172C50] text-[#172C50] hover:bg-[#172C50] hover:text-white text-[11px] font-semibold uppercase tracking-[0.12em] px-3 py-2.5 transition-colors"
+            >
+              Enquire
+            </button>
+
             <Link
               href="/aadmission-form"
               className="hidden sm:inline-flex items-center gap-1.5 bg-[#172C50] hover:bg-[#A92332] text-white text-xs font-semibold uppercase tracking-[0.14em] px-4 py-2.5 transition-colors duration-300"
@@ -232,6 +251,7 @@ export function SiteHeader() {
           </motion.div>
         )}
       </AnimatePresence>
+      <QuickEnquiryModal open={enquiryOpen} onClose={() => setEnquiryOpen(false)} />
     </header>
   );
 }
