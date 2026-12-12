@@ -43,7 +43,7 @@ const SCHOOL_JSON_LD = {
   '@type': 'School',
   name: SCHOOL_CONTACT.name,
   url: SITE_URL,
-  logo: SCHOOL_CONTACT.logoUrl,
+  logo: `${SITE_URL}${SCHOOL_CONTACT.logoUrl}`,
   foundingDate: '1959',
   identifier: {
     '@type': 'PropertyValue',

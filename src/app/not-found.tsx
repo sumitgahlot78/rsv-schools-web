@@ -10,8 +10,8 @@ export default function NotFound() {
       <div className="max-w-xl w-full bg-white border border-[#E2E6EC] border-t-4 border-t-[#A92332] p-8 sm:p-12 text-center space-y-6">
         <div className="flex justify-center">
           <ResilientImage
-            src={SCHOOL_CONTACT.logoUrl}
-            alt="RSV Group of Schools Logo"
+            src={SCHOOL_CONTACT.faviconUrl}
+            alt="RSV Group of Schools Emblem"
             width={56}
             height={56}
             className="w-14 h-14 object-contain"
