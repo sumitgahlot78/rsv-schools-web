@@ -47,7 +47,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 w-full">
       {/* Top Institutional Utility Bar */}
       <div className="bg-[#172C50] text-white/90 text-xs border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
           <div className="flex items-center gap-5 overflow-hidden">
             <a
               href={`tel:${SCHOOL_CONTACT.admissionPhone}`}
@@ -100,16 +100,16 @@ export function SiteHeader() {
             : 'bg-white border-[#E2E6EC]'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3 2xl:gap-5">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
           {/* Brand Lockup */}
           <Link href="/" className="flex items-center gap-2.5 2xl:gap-3.5 group shrink-0">
             <ResilientImage
               src={SCHOOL_CONTACT.logoUrl}
               alt="RSV Group of Schools Official Logo"
-              width={48}
-              height={48}
+              width={56}
+              height={56}
               priority
-              className="w-11 h-11 2xl:w-12 2xl:h-12 object-contain shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
+              className="w-12 h-12 sm:w-14 sm:h-14 object-contain shrink-0 transition-transform duration-300 group-hover:scale-[1.03]"
             />
             <div className="flex flex-col">
               <span className="font-serif-display text-lg xl:text-[19px] 2xl:text-2xl font-bold text-[#172C50] leading-tight tracking-tight whitespace-nowrap">
@@ -122,7 +122,7 @@ export function SiteHeader() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1 min-w-0" aria-label="Primary Navigation">
+          <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0" aria-label="Primary Navigation">
             {PRIMARY_NAV.map((item) => (
               <DesktopNavItem
                 key={item.label}
@@ -140,7 +140,8 @@ export function SiteHeader() {
             <Link
               href="/search"
               aria-label="Search RSV School"
-              className="inline-flex items-center gap-1.5 px-2 py-2 text-xs font-semibold text-[#172C50] hover:text-[#A92332] transition-colors whitespace-nowrap"
+              title="Search RSV School"
+              className="inline-flex items-center justify-center gap-1.5 h-9 px-2.5 rounded-sm border border-[#E2E6EC] text-xs font-semibold text-[#172C50] hover:border-[#172C50] hover:text-[#A92332] transition-colors whitespace-nowrap"
             >
               <Search className="w-4 h-4" />
               <span className="hidden 2xl:inline">Search</span>
@@ -149,14 +150,14 @@ export function SiteHeader() {
             <button
               type="button"
               onClick={() => setEnquiryOpen(true)}
-              className="hidden md:inline-flex items-center border border-[#172C50] text-[#172C50] hover:bg-[#172C50] hover:text-white text-[11px] font-semibold uppercase tracking-[0.1em] px-2.5 2xl:px-3 py-2 transition-colors whitespace-nowrap"
+              className="hidden md:inline-flex items-center justify-center h-9 rounded-sm border border-[#172C50] text-[#172C50] hover:bg-[#172C50] hover:text-white text-[11px] font-semibold uppercase tracking-[0.1em] px-3 transition-colors whitespace-nowrap"
             >
               Enquire
             </button>
 
             <Link
               href="/aadmission-form"
-              className="hidden sm:inline-flex items-center gap-1 bg-[#172C50] hover:bg-[#A92332] text-white text-[11px] 2xl:text-xs font-semibold uppercase tracking-[0.1em] 2xl:tracking-[0.14em] px-3 2xl:px-4 py-2.5 transition-colors duration-300 whitespace-nowrap"
+              className="hidden sm:inline-flex items-center justify-center gap-1 h-9 rounded-sm bg-[#172C50] hover:bg-[#A92332] text-white text-[11px] font-semibold uppercase tracking-[0.1em] px-3.5 transition-colors duration-300 whitespace-nowrap"
             >
               <span>Apply Now</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -303,7 +304,7 @@ function DesktopNavItem({
     >
       <Link
         href={item.href}
-        className={`relative px-2 2xl:px-3 py-2 text-[11px] 2xl:text-[12px] font-semibold tracking-[0.06em] 2xl:tracking-[0.1em] inline-flex items-center gap-0.5 2xl:gap-1 whitespace-nowrap transition-colors ${
+        className={`relative px-1.5 2xl:px-2.5 py-2 text-[11px] 2xl:text-[12px] font-semibold tracking-[0.05em] 2xl:tracking-[0.09em] inline-flex items-center gap-0.5 2xl:gap-1 whitespace-nowrap transition-colors ${
           isActive || isOpen
             ? 'text-[#A92332]'
             : 'text-[#172C50] hover:text-[#A92332]'
