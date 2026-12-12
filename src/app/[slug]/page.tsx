@@ -250,6 +250,7 @@ export default async function DynamicWpPage({
         eyebrow={meta.eyebrow}
         title={title}
         breadcrumbs={[...meta.breadcrumbs, { label: title }]}
+        imageUrl={!isLeadership ? parsed.images[0] : undefined}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
