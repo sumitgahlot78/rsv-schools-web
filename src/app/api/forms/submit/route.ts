@@ -24,6 +24,7 @@ export async function POST(req: NextRequest) {
     // Fetch live Forminator nonce from the corresponding public WP page
     const pageRes = await fetch(`${WP_BASE}/${config.pageSlug}/`, {
       cache: 'no-store',
+      signal: AbortSignal.timeout(12000),
       headers: { 'User-Agent': 'Mozilla/5.0' },
     });
     if (!pageRes.ok) {
@@ -68,6 +69,7 @@ export async function POST(req: NextRequest) {
     const submitRes = await fetch(`${WP_BASE}/wp-admin/admin-ajax.php`, {
       method: 'POST',
       body: wpFormData,
+      signal: AbortSignal.timeout(12000),
       headers: {
         Referer: `${WP_BASE}/${config.pageSlug}/`,
       },
