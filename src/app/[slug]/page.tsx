@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { ResilientImage } from '@/components/ui/ResilientImage';
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { ArrowRight, Download, FileText } from 'lucide-react';
@@ -208,7 +208,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const page = await getPageBySlug(slug);
+  const page = await getPageBySlug(slug).catch(() => null);
   if (!page) return { title: 'RSV Group of Schools, Bikaner' };
   const title = stripHtml(page.title.rendered);
   const desc = stripHtml(page.content.rendered).slice(0, 155);
@@ -231,9 +231,9 @@ export default async function DynamicWpPage({
   if (slug === 'home' || slug === 'newpage') redirect('/');
   if (slug === 'alumni') redirect('/rsv-alumni');
 
-  const page = await getPageBySlug(slug);
+  const page = await getPageBySlug(slug).catch(() => null);
   if (!page) {
-    const post = await getPostBySlug(slug);
+    const post = await getPostBySlug(slug).catch(() => null);
     if (post) redirect(`/blog/${post.slug}`);
     notFound();
   }
@@ -250,7 +250,6 @@ export default async function DynamicWpPage({
         eyebrow={meta.eyebrow}
         title={title}
         breadcrumbs={[...meta.breadcrumbs, { label: title }]}
-        imageUrl={!isLeadership ? parsed.images[0] : undefined}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
@@ -260,7 +259,7 @@ export default async function DynamicWpPage({
             {isLeadership && portrait && (
               <div className="bg-white border border-[#E2E6EC] p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center sm:items-start">
                 <div className="relative w-48 aspect-[3/4] bg-[#172C50] shrink-0 border-b-4 border-[#A92332] overflow-hidden">
-                  <Image
+                  <ResilientImage
                     src={portrait}
                     alt={title}
                     fill

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { ResilientImage } from '@/components/ui/ResilientImage';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Calendar } from 'lucide-react';
@@ -16,7 +16,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await getPostBySlug(slug).catch(() => null);
   if (!post) return { title: 'Article Not Found | RSV Group of Schools' };
   const title = stripHtml(post.title.rendered);
   return {
@@ -34,7 +34,7 @@ export default async function BlogPostDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const post = await getPostBySlug(slug).catch(() => null);
   if (!post) notFound();
 
   const title = stripHtml(post.title.rendered);
@@ -78,7 +78,7 @@ export default async function BlogPostDetailPage({
 
         {heroImg && (
           <div className="relative aspect-[16/9] bg-[#172C50] border border-[#E2E6EC] overflow-hidden">
-            <Image
+            <ResilientImage
               src={heroImg}
               alt={title}
               fill

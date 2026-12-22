@@ -1,8 +1,10 @@
+import { cache } from 'react';
 import type { PaginatedResponse, WPCategory, WPMedia, WPPage, WPPost } from '@/types/wordpress';
 import { getLocalMediaUrl } from '@/lib/media-resolver';
 
 const WP_API_BASE =
   process.env.NEXT_PUBLIC_WP_API_BASE || 'https://rsvschools.com/wp-json/wp/v2';
+const WP_FETCH_TIMEOUT_MS = 12000;
 
 /**
  * Rewrites legacy Hostinger staging URLs to the live production domain
@@ -50,7 +52,7 @@ export function extractImagesFromHtml(html: string): string[] {
     .map((m) => normalizeMediaUrl(m[1]))
     .filter(
       (u) =>
-        u.startsWith('http') &&
+        (u.startsWith('http') || u.startsWith('/')) &&
         !u.includes('elementor/assets/images/placeholder.png') &&
         !u.startsWith('data:')
     )
@@ -58,12 +60,13 @@ export function extractImagesFromHtml(html: string): string[] {
   return [...new Set(urls)];
 }
 
-async function wpFetchResponse(path: string, revalidate = 300, retries = 3): Promise<Response> {
+async function wpFetchResponse(path: string, revalidate = 300, retries = 2): Promise<Response> {
   let lastError: Error | null = null;
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
       const res = await fetch(`${WP_API_BASE}${path}`, {
         next: { revalidate },
+        signal: AbortSignal.timeout(WP_FETCH_TIMEOUT_MS),
         headers: {
           Accept: 'application/json',
         },
@@ -79,45 +82,55 @@ async function wpFetchResponse(path: string, revalidate = 300, retries = 3): Pro
       lastError = err instanceof Error ? err : new Error(String(err));
     }
     if (attempt < retries) {
-      await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+      await new Promise((r) => setTimeout(r, 250 * (attempt + 1)));
     }
   }
   throw lastError ?? new Error(`WordPress API failed on ${path}`);
 }
 
-async function wpFetch<T>(path: string, revalidate = 300, retries = 3): Promise<T> {
+async function wpFetch<T>(path: string, revalidate = 300, retries = 2): Promise<T> {
   const res = await wpFetchResponse(path, revalidate, retries);
   return (await res.json()) as T;
 }
 
-export async function getPageBySlug(slug: string): Promise<WPPage | null> {
+export const getPageBySlug = cache(async (slug: string): Promise<WPPage | null> => {
   const pages = await wpFetch<WPPage[]>(`/pages?slug=${encodeURIComponent(slug)}`);
   return pages[0] ?? null;
-}
+});
 
 export async function getPagesCount(): Promise<number> {
-  const res = await fetch(`${WP_API_BASE}/pages?per_page=1&_fields=id`, {
-    next: { revalidate: 300 },
-    headers: { Accept: 'application/json' },
-  });
-  if (!res.ok) return 0;
-  return parseInt(res.headers.get('x-wp-total') || '0', 10);
+  try {
+    const res = await fetch(`${WP_API_BASE}/pages?per_page=1&_fields=id`, {
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(WP_FETCH_TIMEOUT_MS),
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) return 0;
+    return parseInt(res.headers.get('x-wp-total') || '0', 10);
+  } catch {
+    return 0;
+  }
 }
 
 export async function getPagesBySlugs(slugs: string[]): Promise<Record<string, WPPage>> {
-  const results = await Promise.all(
-    slugs.map(async (slug) => {
-      try {
-        const page = await getPageBySlug(slug);
-        return [slug, page] as const;
-      } catch {
-        return [slug, null] as const;
-      }
-    })
-  );
   const map: Record<string, WPPage> = {};
-  for (const [slug, page] of results) {
-    if (page) map[slug] = page;
+  const batchSize = 4;
+
+  for (let i = 0; i < slugs.length; i += batchSize) {
+    const batch = slugs.slice(i, i + batchSize);
+    const results = await Promise.all(
+      batch.map(async (slug) => {
+        try {
+          const page = await getPageBySlug(slug);
+          return [slug, page] as const;
+        } catch {
+          return [slug, null] as const;
+        }
+      })
+    );
+    for (const [slug, page] of results) {
+      if (page) map[slug] = page;
+    }
   }
   return map;
 }
@@ -147,10 +160,10 @@ export async function getCategories(): Promise<WPCategory[]> {
   return wpFetch<WPCategory[]>('/categories?per_page=100');
 }
 
-export async function getPostBySlug(slug: string): Promise<WPPost | null> {
+export const getPostBySlug = cache(async (slug: string): Promise<WPPost | null> => {
   const posts = await wpFetch<WPPost[]>(`/posts?_embed&slug=${encodeURIComponent(slug)}`);
   return posts[0] ?? null;
-}
+});
 
 export async function getAllPageSlugs(): Promise<Array<{ slug: string; modified: string }>> {
   const items = await wpFetch<Array<{ slug: string; modified: string }>>(

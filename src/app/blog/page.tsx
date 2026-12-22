@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import { ResilientImage } from '@/components/ui/ResilientImage';
 import Link from 'next/link';
 import { Calendar, ArrowRight } from 'lucide-react';
 import { PageHero } from '@/components/ui/PageHero';
@@ -83,7 +83,7 @@ export default async function BlogPage({
                   className="group bg-white border border-[#E2E6EC] hover:border-[#172C50] transition-colors flex flex-col"
                 >
                   <div className="relative aspect-[16/10] bg-[#172C50] overflow-hidden">
-                    <Image
+                    <ResilientImage
                       src={image}
                       alt={stripHtml(post.title.rendered)}
                       fill
